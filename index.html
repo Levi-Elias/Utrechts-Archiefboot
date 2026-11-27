@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Utrechts Archiefboot — Ontmoet de Oudegracht</title>
+  
+  <!-- Leaflet CSS (lokaal) -->
+  <link rel="stylesheet" href="lib/leaflet/leaflet.css">
+  <!-- Applicatie styling -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       Header
+       ========================================== -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="hua-brand-badge" aria-label="Het Utrechts Archief logo">
+        <span class="hua-logo-text">HET UTRECHTS ARCHIEF</span>
+        <span class="hua-slashes">//////////////////////////</span>
+      </div>
+      <h1>Utrechts Archiefboot <span>— Ontmoet de Oudegracht</span></h1>
+    </div>
+    <div class="header-meta">
+      <span class="tag-hua">Tentoonstelling 2027</span>
+      <span class="meta-year">1929 — 2027</span>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       Hoofdcontainer (Laptop/Tablet-first & Digibord)
+       ========================================== -->
+  <main class="main-container">
+    
+    <!-- Bovenste helft: Video (links) en Kaart (rechts) -->
+    <section class="top-split">
+      
+      <!-- Video Paneel -->
+      <div class="video-panel">
+        <div class="panel-header">
+          <h2 class="panel-title"><span>🎬</span> Historische filmopname (1929)</h2>
+          <span id="video-status-text" class="video-status">Gepauzeerd</span>
+        </div>
+
+        <div class="video-wrapper">
+          <video id="boot-video" preload="metadata" playsinline>
+            <source src="assets/boot-video.mp4" type="video/mp4">
+            Uw browser ondersteunt de HTML5 videospeler niet.
+          </video>
+          <div id="video-overlay-msg" class="video-overlay-msg">Melding</div>
+        </div>
+
+        <!-- Voortgangsbalk & tijd -->
+        <div class="progress-container">
+          <span id="time-current" class="time-readout">00:00</span>
+          <div id="progress-track" class="progress-track" title="Tik om te spoelen">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <span id="time-duration" class="time-readout">03:02</span>
+        </div>
+
+        <!-- Grote Touch Knoppenbalk -->
+        <div class="controls-bar">
+          <button id="btn-prev" class="touch-btn" aria-label="Vorige locatie">
+            <span class="btn-icon">⏮</span>
+            <span class="btn-label">Vorige</span>
+          </button>
+          
+          <button id="btn-play" class="touch-btn primary" aria-label="Afspelen of pauzeren">
+            <span class="btn-icon">▶</span>
+            <span class="btn-label">Afspelen</span>
+          </button>
+
+          <button id="btn-next" class="touch-btn" aria-label="Volgende locatie">
+            <span class="btn-label">Volgende</span>
+            <span class="btn-icon">⏭</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kaart Paneel (Voorbereid voor Fase 2) -->
+      <div class="map-panel">
+        <div class="panel-header">
+          <h2 class="panel-title"><span>🗺️</span> Route langs de Oudegracht</h2>
+          <span class="video-status">Gaardbrug ➜ Stadhuisbrug</span>
+        </div>
+        <div id="map-container" class="map-wrapper" role="region" aria-label="Interactieve kaart van de vaarroute">
+          <!-- Leaflet kaart wordt hier ingeladen in Fase 2 -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Onderste helft: Informatiepaneel over de actieve locatie -->
+    <section class="info-panel" id="info-panel">
+      
+      <!-- Linker kolom: Historische toelichting -->
+      <div class="info-text-col">
+        <span id="info-step" class="location-indicator">Start van de route</span>
+        <h3 id="info-title" class="location-title">1. De Gaardbrug</h3>
+        <p id="info-desc" class="location-desc">
+          De Gaardbrug is een van de bruggen over de Utrechtse Oudegracht en ontleent haar naam aan de vroegere bisschoppelijke tuin, die ook wel de ‘gaard’ werd genoemd. Vanaf de brug is er zicht op de Oudegracht en de Domtoren, dit maakt het een populaire plek om foto’s te maken.
+        </p>
+        <div class="source-attribution">
+          <span>🏛️</span> Bron: Het Utrechts Archief (HUA)
+        </div>
+      </div>
+
+      <!-- Rechter kolom: Archiefbeelden (met slideshow & zoom) -->
+      <div class="info-media-col">
+        <div class="gallery-container">
+          <button id="gallery-prev" class="gallery-nav-btn" aria-label="Vorige foto's" style="display:none;">❮</button>
+          <div id="media-gallery" class="media-gallery">
+            <div class="gallery-thumb-card">
+              <span class="zoom-hint">🔍 zoom</span>
+              <img src="assets/Gaardbrug-1.jpg" alt="Gaardbrug archiefbeeld 1" loading="lazy">
+              <div class="thumb-caption">Gezicht op de Gaardbrug</div>
+            </div>
+            <div class="gallery-thumb-card">
+              <span class="zoom-hint">🔍 zoom</span>
+              <img src="assets/Gaardbrug-2.jpg" alt="Gaardbrug archiefbeeld 2" loading="lazy">
+              <div class="thumb-caption">Oudegracht bij Gaardbrug</div>
+            </div>
+          </div>
+          <button id="gallery-next" class="gallery-nav-btn" aria-label="Volgende foto's" style="display:none;">❯</button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Lightbox Modal voor Foto Vergroting -->
+  <div id="image-modal" class="image-modal" aria-hidden="true" title="Klik om te sluiten">
+    <div class="modal-content-wrap">
+      <img id="modal-img" src="" alt="Vergrote archieffoto">
+      <div id="modal-caption" class="modal-caption"></div>
+      <div class="modal-close-hint">✕ Tik om te sluiten</div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="lib/leaflet/leaflet.js"></script>
+  <script src="js/video.js"></script>
+  <script src="js/kaart.js"></script>
+  <script src="js/infopaneel.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

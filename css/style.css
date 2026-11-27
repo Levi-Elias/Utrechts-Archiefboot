@@ -1,0 +1,677 @@
+/* ==========================================================================
+   Utrechts Archiefboot — Ontmoet de Oudegracht
+   Laptop & Tablet-first styling, schaalbaar naar touchscreen/digibord
+   ========================================================================== */
+
+:root {
+  /* Officiële HUA Huisstijlkleuren (conform Huisstijlmanual Het Utrechts Archief 2008) */
+  --hua-deep-blue: #002458;      /* Het Utrechts Archief primair diepblauw */
+  --hua-ochre-yellow: #bb9d00;   /* HUA Okergeel / Goud accent */
+  --hua-sand-beige: #cec095;     /* HUA Zand / Perkament beige */
+  --hua-warm-grey: #9d968f;      /* HUA Warm grijs / taupe */
+  --hua-slate-blue: #7d8faa;     /* HUA Leisteenblauw */
+  
+  /* Schermcanvas wit met HUA Diepblauwe primaire basis */
+  --bg-color: #ffffff;           /* Helder wit schermcanvas rondom */
+  --panel-bg: #002458;          /* Primaire basis blijft HUA Diepblauw */
+  --card-bg: #0a3068;           /* Iets lichtere diepblauwe nuance voor inner cards */
+  --accent-gold: #bb9d00;        /* Okergeel voor actieve elementen & accenten */
+  --accent-gold-hover: #d4b306;  /* Okergeel actieve staat */
+  --text-main: #fbf9f5;          /* Warm wit voor titels en tekst op diepblauw */
+  --text-body: #e2e8f0;          /* Heldere leesbare tekst op het diepblauw */
+  --text-muted: #cec095;         /* HUA Zandbeige voor metadata en bijschriften */
+  --border-color: rgba(187, 157, 0, 0.45); /* HUA Okergele accentrand */
+  --border-hua: #bb9d00;         /* HUA Okergeel */
+  --active-marker: #bb9d00;
+  --header-height: 56px;
+  --radius-lg: 10px;
+  --radius-md: 8px;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", "Frutiger", "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden; /* Nooit verticaal scrollen */
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-body);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   Header (HUA Huisstijl met logo en schuine arceerstreepjes)
+   ========================================================================== */
+.app-header {
+  height: var(--header-height);
+  min-height: var(--header-height);
+  background: linear-gradient(90deg, #001b44 0%, #002458 100%);
+  border-bottom: 3px solid var(--hua-ochre-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.25rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Decoratieve HUA schuine arceerstrepen onder de header */
+.app-header::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--hua-ochre-yellow),
+    var(--hua-ochre-yellow) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  opacity: 0.85;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hua-brand-badge {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 3px solid var(--hua-ochre-yellow);
+  padding-left: 0.6rem;
+  line-height: 1;
+}
+
+.hua-logo-text {
+  font-weight: 900;
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  color: #fff;
+  text-transform: uppercase;
+  font-style: italic;
+}
+
+.hua-slashes {
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  color: var(--hua-ochre-yellow);
+  font-weight: 700;
+}
+
+.brand h1 {
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-main);
+}
+
+.brand h1 span {
+  color: var(--hua-sand-beige);
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--hua-sand-beige);
+}
+
+.tag-hua {
+  background: rgba(187, 157, 0, 0.18);
+  border: 1.5px solid var(--hua-ochre-yellow);
+  color: var(--hua-ochre-yellow);
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Main Grid Layout (Past precies op 100vh scherm zonder scrollbar)
+   ========================================================================== */
+.main-container {
+  flex: 1;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 0.75rem 1rem 0.75rem;
+  gap: 0.75rem;
+  max-width: 1920px;
+  margin: 0 auto;
+  width: 100%;
+  height: calc(100vh - var(--header-height));
+  overflow: hidden;
+}
+
+.top-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  min-height: 0; /* Belangrijk voor flex/grid overflow */
+}
+
+@media (min-width: 900px) {
+  .top-split {
+    grid-template-columns: 1.15fr 0.85fr;
+    min-height: 0;
+  }
+}
+
+/* ==========================================================================
+   Video Speler Paneel
+   ========================================================================== */
+.video-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  box-shadow: 0 4px 14px rgba(0, 36, 88, 0.12);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.35rem;
+  padding: 0 0.25rem;
+}
+
+.panel-title {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--hua-ochre-yellow);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.video-status {
+  font-size: 0.8rem;
+  color: var(--hua-sand-beige);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(187, 157, 0, 0.3);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  background: #00122e;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.video-wrapper video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.video-overlay-msg {
+  position: absolute;
+  background: rgba(0, 36, 88, 0.92);
+  border: 1.5px solid var(--accent-gold);
+  color: #fff;
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-md);
+  text-align: center;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.video-overlay-msg.show {
+  opacity: 1;
+}
+
+/* Knoppenbalk — Slank in hoogte, breder/langer over de balk */
+.controls-bar {
+  margin-top: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: stretch;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.touch-btn {
+  background: var(--card-bg);
+  border: 1.5px solid var(--hua-ochre-yellow);
+  color: var(--text-main);
+  border-radius: 5px;
+  padding: 0.22rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 25px;
+  flex: 1; /* Breed en langgerekt */
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.touch-btn:active {
+  transform: scale(0.97);
+  background: var(--hua-ochre-yellow);
+  color: #002458;
+}
+
+.touch-btn.primary {
+  background: var(--hua-ochre-yellow);
+  border-color: var(--hua-ochre-yellow);
+  color: #002458;
+  font-size: 0.88rem;
+  font-weight: 800;
+  flex: 1.4;
+}
+
+.touch-btn.primary:active {
+  background: var(--accent-gold-hover);
+  border-color: var(--accent-gold-hover);
+}
+
+/* Voortgangsbalk */
+.progress-container {
+  margin-top: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.time-readout {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: var(--hua-sand-beige);
+  width: 42px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #996e28, var(--accent-gold));
+  border-radius: 4px;
+  transition: width 0.1s linear;
+}
+
+/* ==========================================================================
+   Kaart Paneel
+   ========================================================================== */
+.map-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  box-shadow: 0 4px 14px rgba(0, 36, 88, 0.12);
+}
+
+.map-wrapper {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #001738;
+  position: relative;
+}
+
+/* Custom Leaflet Markers in HUA Stijl */
+.hua-map-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #002458;
+  color: #ffffff;
+  border: 2px solid var(--hua-ochre-yellow);
+  border-radius: 50%;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.8rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  user-select: none;
+}
+
+.hua-map-marker:hover {
+  transform: scale(1.15);
+  background: var(--hua-ochre-yellow);
+  color: #002458;
+  box-shadow: 0 4px 14px rgba(187, 157, 0, 0.6);
+}
+
+.hua-map-marker.active {
+  background: var(--hua-ochre-yellow);
+  color: #002458;
+  border-color: #ffffff;
+  transform: scale(1.25);
+  box-shadow: 0 0 0 5px rgba(187, 157, 0, 0.35), 0 5px 15px rgba(0, 0, 0, 0.6);
+  z-index: 1000 !important;
+  animation: markerPulse 1.8s infinite;
+}
+
+@keyframes markerPulse {
+  0% { box-shadow: 0 0 0 0 rgba(187, 157, 0, 0.6), 0 5px 15px rgba(0, 0, 0, 0.6); }
+  70% { box-shadow: 0 0 0 10px rgba(187, 157, 0, 0), 0 5px 15px rgba(0, 0, 0, 0.6); }
+  100% { box-shadow: 0 0 0 0 rgba(187, 157, 0, 0), 0 5px 15px rgba(0, 0, 0, 0.6); }
+}
+
+/* Tooltips in HUA stijl */
+.leaflet-tooltip.hua-tooltip {
+  background: rgba(0, 36, 88, 0.92);
+  color: #fbf9f5;
+  border: 1px solid var(--hua-ochre-yellow);
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.leaflet-tooltip-top.hua-tooltip:before {
+  border-top-color: var(--hua-ochre-yellow);
+}
+
+/* ==========================================================================
+   Informatiepaneel (Onderzijde - Compact & No Scroll)
+   ========================================================================== */
+.info-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--hua-ochre-yellow);
+  border-radius: var(--radius-lg);
+  padding: 0.75rem 1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  box-shadow: 0 4px 14px rgba(0, 36, 88, 0.12);
+  max-height: 28vh;
+  overflow: hidden;
+}
+
+@media (min-width: 900px) {
+  .info-panel {
+    grid-template-columns: 1.25fr 0.75fr;
+    max-height: 26vh;
+  }
+}
+
+.info-text-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-height: 0;
+  overflow-y: auto; /* Alleen in noodgeval binnen tekstvakje, nooit hele pagina */
+}
+
+.location-indicator {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--hua-ochre-yellow);
+}
+
+.location-title {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.location-desc {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #e2e8f0;
+}
+
+.source-attribution {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--hua-sand-beige);
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.info-media-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  position: relative;
+}
+
+.gallery-container {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.gallery-nav-btn {
+  background: rgba(0, 36, 88, 0.8);
+  border: 1.5px solid var(--hua-ochre-yellow);
+  color: #fff;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: bold;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.gallery-nav-btn:active {
+  background: var(--hua-ochre-yellow);
+  color: #002458;
+}
+
+.media-gallery {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.gallery-thumb-card {
+  background: var(--card-bg);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.gallery-thumb-card:hover, .gallery-thumb-card:active {
+  transform: translateY(-2px);
+  border-color: var(--accent-gold);
+  box-shadow: 0 4px 12px rgba(187, 157, 0, 0.35);
+}
+
+.gallery-thumb-card img {
+  width: 100%;
+  height: 80px;
+  object-fit: cover;
+  display: block;
+}
+
+.thumb-caption {
+  padding: 0.25rem 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--hua-sand-beige);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: rgba(0, 0, 0, 0.35);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.zoom-hint {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: rgba(0, 23, 56, 0.75);
+  border: 1px solid var(--hua-ochre-yellow);
+  color: var(--hua-ochre-yellow);
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-size: 0.65rem;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Lightbox Modal (Tik/Klik om te vergroten en tik om terug te zetten)
+   ========================================================================== */
+.image-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 18, 46, 0.94);
+  backdrop-filter: blur(6px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  cursor: zoom-out;
+}
+
+.image-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content-wrap {
+  position: relative;
+  max-width: 90vw;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: modalPop 0.25s ease-out;
+}
+
+@keyframes modalPop {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-content-wrap img {
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--hua-ochre-yellow);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.modal-caption {
+  margin-top: 0.75rem;
+  font-size: 1.1rem;
+  color: var(--text-main);
+  text-align: center;
+  font-weight: 600;
+  background: rgba(0, 36, 88, 0.85);
+  padding: 0.5rem 1.25rem;
+  border-radius: 20px;
+  border: 1px solid rgba(187, 157, 0, 0.4);
+}
+
+.modal-close-hint {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--hua-sand-beige);
+  letter-spacing: 0.5px;
+}
+
+
+/* ==========================================================================
+   Digibord & Touch Optimalisaties (Grotere schermen)
+   ========================================================================== */
+@media (min-width: 1400px) {
+  .brand h1 {
+    font-size: 1.4rem;
+  }
+  .location-title {
+    font-size: 1.6rem;
+  }
+  .location-desc {
+    font-size: 1rem;
+  }
+}

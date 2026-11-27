@@ -1,0 +1,112 @@
+[
+  {
+    "id": "locatie-01",
+    "naam": "Gaardbrug",
+    "latitude": 52.08919,
+    "longitude": 5.12115,
+    "videoTijd": 0,
+    "titel": "1. De Gaardbrug",
+    "beschrijving": "De Gaardbrug is een van de bruggen over de Utrechtse Oudegracht en ontleent haar naam aan de vroegere bisschoppelijke tuin, die ook wel de ‘gaard’ werd genoemd. Vanaf de brug is er zicht op de Oudegracht en de Domtoren, dit maakt het een populaire plek om foto’s te maken.",
+    "afbeeldingen": [
+      { "bestand": "assets/Gaardbrug-1.jpg", "bijschrift": "Gezicht op de Gaardbrug en Oudegracht", "bron": "Het Utrechts Archief" },
+      { "bestand": "assets/Gaardbrug-2.jpg", "bijschrift": "Historische opname bij de Gaardbrug", "bron": "Het Utrechts Archief" }
+    ]
+  },
+  {
+    "id": "locatie-01a",
+    "naam": "Middeleeuwse werfkelders",
+    "latitude": 52.08955,
+    "longitude": 5.12095,
+    "videoTijd": 22,
+    "titel": "1a. De middeleeuwse werven en werfkelders",
+    "beschrijving": "Langs de gracht zie je de bijzondere combinatie van een hoger gelegen straat en een lager gelegen werf aan het water. Handelaren gebruikten de werfkelders om goederen op te slaan en rechtstreeks vanaf schepen aan te voeren. Zo groeide de Oudegracht uit tot een belangrijke handelsroute door de stad.",
+    "afbeeldingen": [
+      { "bestand": "assets/werfkelder.jpg", "bijschrift": "Werfkelders langs de Oudegracht", "bron": "Het Utrechts Archief" }
+    ]
+  },
+  {
+    "id": "locatie-01b",
+    "naam": "Café De Postillon",
+    "latitude": 52.08985,
+    "longitude": 5.12075,
+    "videoTijd": 45,
+    "titel": "1b. Café De Postillon / Gaardbrug OG 148",
+    "beschrijving": "Café De Postillon aan de Oudegracht, nabij de Gaardbrug (OG 148). Een markant historisch pand direct aan de gracht.",
+    "afbeeldingen": [
+      { "bestand": "assets/Cafe-postillon.jpg", "bijschrift": "Café De Postillon aan de Oudegracht 148", "bron": "Het Utrechts Archief" }
+    ]
+  },
+  {
+    "id": "locatie-01c",
+    "naam": "Lijnmarkt / Lichte Gaard",
+    "latitude": 52.09015,
+    "longitude": 5.12055,
+    "videoTijd": 70,
+    "titel": "1c. Lijnmarkt / Lichte Gaard",
+    "beschrijving": "De Lijnmarkt en de Lichte Gaard vormen samen een sfeervol en eeuwenoud handelslint bovenlangs en langs het water van de Oudegracht.",
+    "afbeeldingen": [
+      { "bestand": "assets/Lijnmarkt-1.jpg", "bijschrift": "Zicht op de Lijnmarkt langs de gracht", "bron": "Het Utrechts Archief" },
+      { "bestand": "assets/Lijnmarkt-2.jpg", "bijschrift": "Lijnmarkt en Lichte Gaard", "bron": "Het Utrechts Archief" },
+      { "bestand": "assets/Lijnmarkt-3ijs.jpg", "bijschrift": "De Oudegracht bij de Lijnmarkt in de winter", "bron": "Het Utrechts Archief" },
+      { "bestand": "assets/Lijnmarkt-4-Lichte-Gaard.jpg", "bijschrift": "Lichte Gaard met historische gevels", "bron": "Het Utrechts Archief" },
+      { "bestand": "assets/Lijnmarkt-5-Lichte-Gaard.jpg", "bijschrift": "Winkelpand en werf aan de Lichte Gaard", "bron": "Het Utrechts Archief" }
+    ]
+  },
+  {
+    "id": "locatie-02",
+    "naam": "Maartensbrug",
+    "latitude": 52.09039,
+    "longitude": 5.12038,
+    "videoTijd": 95,
+    "titel": "2. Maartensbrug",
+    "beschrijving": "De Maartensbrug is de oudste brug over de Utrechtse Oudegracht. De brug werd oorspronkelijk de Borchbrug genoemd, omdat hij toegang gaf tot de bisschoppelijke burcht op de plek van het huidige Domplein. De eerste stenen brug werd in 1404 gebouwd en in 1906 verbreed om ruimte te maken voor het toenemende verkeer en de paardentram. De huidige naam verwijst naar Sint-Maarten, de beschermheilige van Utrecht.",
+    "afbeeldingen": [
+      { "bestand": "assets/Maartensbrug-1.jpg", "bijschrift": "De Maartensbrug over de Oudegracht", "bron": "Het Utrechts Archief" },
+      { "bestand": "assets/Maartensbrug-2.jpg", "bijschrift": "Zicht op de brug en Domtoren", "bron": "Het Utrechts Archief" },
+      { "bestand": "assets/Maartensbrug-3.jpg", "bijschrift": "Passerende schepen bij de Maartensbrug", "bron": "Het Utrechts Archief" },
+      { "bestand": "assets/Maartensbrug-4.jpg", "bijschrift": "De Maartensbrug in vroeger tijden", "bron": "Het Utrechts Archief" },
+      { "bestand": "assets/Maartensbrug-5.jpg", "bijschrift": "Historisch stadsgezicht rond de Maartensbrug", "bron": "Het Utrechts Archief" }
+    ]
+  },
+  {
+    "id": "locatie-02a",
+    "naam": "Vismarkt",
+    "latitude": 52.09065,
+    "longitude": 5.12032,
+    "videoTijd": 125,
+    "titel": "2a. Vismarkt",
+    "beschrijving": "De Vismarkt is de oudste markt van Utrecht. Al eeuwenlang wordt op het gedeelte van de Oudegracht tussen de Stadhuisbrug en de Maartensbrug vis verhandeld. Dit deel van de gracht ontleent zijn naam dan ook aan de markt.",
+    "afbeeldingen": [
+      { "bestand": "assets/vismarkt.jpg", "bijschrift": "Bedrijvigheid op de historische Vismarkt", "bron": "Het Utrechts Archief" }
+    ]
+  },
+  {
+    "id": "locatie-03",
+    "naam": "Kalisbrug",
+    "latitude": 52.09088,
+    "longitude": 5.12024,
+    "videoTijd": 145,
+    "titel": "3. Kalisbrug",
+    "beschrijving": "De Kalisbrug, ook wel Visbrug genoemd, vormde een belangrijk onderdeel van de Vismarkt en diende als visafslag. Wanneer er voldoende vis was aangevoerd, kondigde de stadsomroeper de verkoop aan. De vis werd vers gehouden in viskaren die in de gracht hingen en verkocht vanaf visbanken op de brug. De traditionele vismarkt verdween aan het begin van de 20e eeuw, maar in de winkels aan de Vismarkt bleven nog lange tijd visverkopers actief. De laatste traditionele viswinkel sloot in 1970.",
+    "afbeeldingen": [
+      { "bestand": "assets/Kalisbrug-1.jpg", "bijschrift": "De Kalisbrug met de visbanken", "bron": "Het Utrechts Archief" },
+      { "bestand": "assets/kalisbrug-2-terras.jpg", "bijschrift": "Terras en werf bij de Kalisbrug", "bron": "Het Utrechts Archief" },
+      { "bestand": "assets/kalisbrug-3.jpg", "bijschrift": "Oudegracht nabij de Kalisbrug", "bron": "Het Utrechts Archief" }
+    ]
+  },
+  {
+    "id": "locatie-05",
+    "naam": "Stadhuisbrug & Stadhuis",
+    "latitude": 52.09157,
+    "longitude": 5.11965,
+    "videoTijd": 165,
+    "titel": "5. De Stadhuisbrug en het stadhuis",
+    "beschrijving": "De Stadhuisbrug dankt haar naam aan het Utrechtse stadhuis dat direct aan de brug ligt. Op deze plek zetelde het stadsbestuur al vanaf de 14e eeuw. De brug ontstond in de 16e eeuw, toen twee bestaande bruggen, de Broodbrug en de Huidenbrug, met elkaar werden verbonden en overkluisd. Het plein dat hierdoor ontstond, werd gebruikt voor openbare afkondigingen van besluiten van het stadsbestuur en kreeg later de naam Stadhuisbrug.",
+    "afbeeldingen": [
+      { "bestand": "assets/stadhuisbrug-1.jpg", "bijschrift": "Het Utrechtse stadhuis aan de brug", "bron": "Het Utrechts Archief" },
+      { "bestand": "assets/stadhuisbrug-2.jpg", "bijschrift": "De overkluisde Stadhuisbrug", "bron": "Het Utrechts Archief" },
+      { "bestand": "assets/stadhuisbrug-3.jpg", "bijschrift": "Gezicht onder de Stadhuisbrug vanaf het water", "bron": "Het Utrechts Archief" },
+      { "bestand": "assets/stadhuisbrug-4.jpg", "bijschrift": "Stadhuisbrug en omgeving", "bron": "Het Utrechts Archief" }
+    ]
+  }
+]
