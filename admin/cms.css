@@ -1,0 +1,937 @@
+/* ==========================================================================
+   Utrechts Archiefboot — CMS
+   HUA-huisstijl: diepblauw, okergeel, zandbeige
+   ========================================================================== */
+
+:root {
+  --hua-deep-blue: #002458;
+  --hua-ochre-yellow: #bb9d00;
+  --hua-sand-beige: #cec095;
+  --oker-hover: #d4b306;
+  --panel-bg: #002458;
+  --card-bg: #0a3068;
+  --input-bg: #001b44;
+  --canvas: #f2efe7;
+  --tekst: #fbf9f5;
+  --tekst-body: #e2e8f0;
+  --tekst-muted: #cec095;
+  --rand: rgba(187, 157, 0, 0.45);
+  --terracotta: #e0a08f;
+  --radius-lg: 10px;
+  --radius-md: 8px;
+  --font-sans: "Inter", "Frutiger", "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--canvas);
+  color: #14233f;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--oker-hover);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.cms-header {
+  background: linear-gradient(90deg, #001b44 0%, #002458 100%);
+  border-bottom: 3px solid var(--hua-ochre-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  position: relative;
+  flex-wrap: wrap;
+}
+
+.cms-header::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--hua-ochre-yellow),
+    var(--hua-ochre-yellow) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  opacity: 0.85;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.hua-brand-badge {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 3px solid var(--hua-ochre-yellow);
+  padding-left: 0.6rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.hua-logo-text {
+  font-weight: 900;
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  color: #fff;
+  text-transform: uppercase;
+  font-style: italic;
+}
+
+.hua-slashes {
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  color: var(--hua-ochre-yellow);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.brand h1 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--tekst);
+}
+
+.brand h1 span {
+  color: var(--hua-sand-beige);
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+.header-acties {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   Knoppen
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 38px;
+  padding: 0 0.95rem;
+  border-radius: 6px;
+  border: 1.5px solid transparent;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--hua-ochre-yellow);
+  border-color: var(--hua-ochre-yellow);
+  color: #002458;
+  font-weight: 800;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--oker-hover);
+  border-color: var(--oker-hover);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--rand);
+  color: var(--hua-sand-beige);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  border-color: var(--hua-ochre-yellow);
+  color: var(--hua-ochre-yellow);
+  background: rgba(187, 157, 0, 0.1);
+}
+
+.btn-gevaar {
+  background: transparent;
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+.btn-gevaar:hover:not(:disabled) {
+  background: rgba(224, 160, 143, 0.14);
+}
+
+.btn-klein {
+  height: 30px;
+  padding: 0 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.btn-breed {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Laden / inloggen
+   ========================================================================== */
+
+.laad-scherm {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #5c6478;
+  font-weight: 600;
+}
+
+.login-scherm {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.login-kaart {
+  width: min(400px, 100%);
+  background: var(--panel-bg);
+  border: 1px solid var(--rand);
+  border-top: 3px solid var(--hua-ochre-yellow);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: 0 10px 30px rgba(0, 36, 88, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.login-kaart h2 {
+  color: var(--tekst);
+  font-size: 1.35rem;
+  letter-spacing: 0.3px;
+}
+
+.login-uitleg {
+  color: var(--tekst-muted);
+  font-size: 0.9rem;
+}
+
+.login-fout {
+  background: rgba(224, 160, 143, 0.12);
+  border: 1px solid var(--terracotta);
+  color: var(--terracotta);
+  border-radius: 6px;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.login-hint {
+  color: var(--tekst-muted);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.login-hint code {
+  color: var(--hua-sand-beige);
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+
+.cms-wrap {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 1rem;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2.5rem;
+  align-items: start;
+}
+
+.cms-sidebar {
+  background: var(--panel-bg);
+  border: 1px solid var(--rand);
+  border-radius: var(--radius-lg);
+  padding: 0.9rem;
+  box-shadow: 0 4px 14px rgba(0, 36, 88, 0.15);
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.sidebar-kop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.sidebar-kop h2 {
+  color: var(--hua-ochre-yellow);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.locatie-lijst {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  overflow-y: auto;
+  min-height: 0;
+  padding-right: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(187, 157, 0, 0.5) transparent;
+}
+
+.locatie-lijst::-webkit-scrollbar {
+  width: 8px;
+}
+
+.locatie-lijst::-webkit-scrollbar-thumb {
+  background: rgba(187, 157, 0, 0.45);
+  border-radius: 4px;
+}
+
+.locatie-lijst::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.locatie-item {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 0.25rem;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.locatie-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.locatie-item.actief {
+  background: rgba(187, 157, 0, 0.14);
+  border-color: var(--hua-ochre-yellow);
+}
+
+.locatie-kies {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 0.3rem 0.25rem;
+  border-radius: 5px;
+}
+
+.locatie-foto {
+  width: 38px;
+  height: 38px;
+  border-radius: 5px;
+  object-fit: cover;
+  background: var(--input-bg);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  flex-shrink: 0;
+}
+
+.locatie-foto-placeholder {
+  width: 38px;
+  height: 38px;
+  border-radius: 5px;
+  background: var(--input-bg);
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.locatie-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #001738;
+  border: 1.5px solid var(--hua-ochre-yellow);
+  color: var(--hua-sand-beige);
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.locatie-item.actief .locatie-badge {
+  background: var(--hua-ochre-yellow);
+  color: #002458;
+}
+
+.locatie-namen {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.locatie-kop {
+  color: var(--tekst);
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.locatie-sub {
+  color: var(--tekst-muted);
+  font-size: 0.72rem;
+}
+
+.locatie-acties {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.actieknop {
+  width: 20px;
+  height: 16px;
+  border: none;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--hua-sand-beige);
+  font-size: 0.62rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.actieknop:hover:not(:disabled) {
+  background: rgba(187, 157, 0, 0.35);
+  color: #fff;
+}
+
+.actieknop:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.actieknop.verwijder:hover {
+  background: rgba(224, 160, 143, 0.35);
+  color: #fff;
+}
+
+.lijst-leeg {
+  color: var(--tekst-muted);
+  font-size: 0.85rem;
+  padding: 0.5rem 0.25rem;
+}
+
+.sidebar-hint {
+  color: var(--tekst-muted);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 0.6rem;
+}
+
+/* ==========================================================================
+   Editor
+   ========================================================================== */
+
+.cms-editor {
+  background: var(--panel-bg);
+  border: 1px solid var(--rand);
+  border-top: 3px solid var(--hua-ochre-yellow);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.25rem 1.4rem;
+  box-shadow: 0 4px 14px rgba(0, 36, 88, 0.15);
+  min-width: 0;
+}
+
+.editor-leeg {
+  color: var(--tekst-muted);
+  padding: 2.5rem 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.editor-kop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.editor-kop h2 {
+  color: var(--tekst);
+  font-size: 1.2rem;
+}
+
+.editor-status {
+  color: var(--tekst-muted);
+  font-size: 0.78rem;
+  margin-top: 0.2rem;
+}
+
+.editor-status.nadruk {
+  color: var(--hua-ochre-yellow);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Formulier
+   ========================================================================== */
+
+#locatie-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.veld {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.veld > span,
+.veld-groep > legend {
+  color: var(--hua-sand-beige);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.veld input,
+.veld textarea {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid rgba(187, 157, 0, 0.35);
+  border-radius: 6px;
+  color: var(--tekst);
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.55rem 0.7rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.veld textarea {
+  resize: vertical;
+  min-height: 96px;
+  line-height: 1.5;
+}
+
+.veld input::placeholder,
+.veld textarea::placeholder {
+  color: rgba(206, 192, 149, 0.55);
+}
+
+.veld input:focus,
+.veld textarea:focus {
+  outline: none;
+  border-color: var(--hua-ochre-yellow);
+  box-shadow: 0 0 0 3px rgba(187, 157, 0, 0.18);
+}
+
+.form-rij {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.form-rij-smal {
+  grid-template-columns: 220px 1fr;
+  align-items: end;
+}
+
+.veld-klein {
+  max-width: 100%;
+}
+
+.veld-hint {
+  color: var(--tekst-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  margin-top: -0.45rem;
+}
+
+.veld-groep {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.veld-groep > legend {
+  padding: 0;
+  margin-bottom: 0.1rem;
+}
+
+.coord-rij {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.mini-kaart {
+  width: 100%;
+  height: 240px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(187, 157, 0, 0.4);
+  background: #001738;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* ==========================================================================
+   Foto's
+   ========================================================================== */
+
+.foto-lijst {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.75rem;
+}
+
+.foto-kaart {
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-md);
+  padding: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.foto-beeld {
+  position: relative;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--input-bg);
+}
+
+.foto-beeld img {
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+  display: block;
+}
+
+.foto-nr {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  background: rgba(0, 23, 56, 0.85);
+  border: 1px solid var(--hua-ochre-yellow);
+  color: var(--hua-ochre-yellow);
+  border-radius: 4px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 1px 5px;
+}
+
+.foto-veld {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.foto-veld span {
+  color: var(--tekst-muted);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  font-weight: 700;
+}
+
+.foto-veld input {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid rgba(187, 157, 0, 0.3);
+  border-radius: 4px;
+  color: var(--tekst);
+  font-family: inherit;
+  font-size: 0.78rem;
+  padding: 0.32rem 0.45rem;
+}
+
+.foto-veld input:focus {
+  outline: none;
+  border-color: var(--hua-ochre-yellow);
+}
+
+.foto-acties {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+  margin-top: 0.1rem;
+}
+
+.foto-knop {
+  height: 24px;
+  min-width: 26px;
+  padding: 0 0.4rem;
+  border: 1px solid var(--rand);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--hua-sand-beige);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.foto-knop:hover:not(:disabled) {
+  border-color: var(--hua-ochre-yellow);
+  color: var(--hua-ochre-yellow);
+}
+
+.foto-knop:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.foto-knop.gevaar {
+  margin-left: auto;
+  border-color: rgba(224, 160, 143, 0.6);
+  color: var(--terracotta);
+}
+
+.foto-knop.gevaar:hover:not(:disabled) {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+  background: rgba(224, 160, 143, 0.12);
+}
+
+.foto-leeg {
+  color: var(--tekst-muted);
+  font-size: 0.85rem;
+  padding: 0.4rem 0.1rem;
+}
+
+.upload-knop {
+  align-self: flex-start;
+  margin-top: 0.15rem;
+}
+
+/* ==========================================================================
+   Meldingen
+   ========================================================================== */
+
+.melding {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1100;
+  max-width: min(420px, calc(100vw - 2rem));
+  background: var(--panel-bg);
+  border: 1.5px solid var(--hua-ochre-yellow);
+  color: var(--tekst);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.melding.fout {
+  border-color: var(--terracotta);
+  color: #f3d9d2;
+}
+
+/* ==========================================================================
+   Bevestigingsmodal
+   ========================================================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(0, 18, 46, 0.78);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.modal-kaart {
+  width: min(430px, 100%);
+  background: var(--panel-bg);
+  border: 1px solid var(--rand);
+  border-top: 3px solid var(--hua-ochre-yellow);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+}
+
+.modal-kaart h2 {
+  color: var(--tekst);
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.modal-kaart p {
+  color: var(--tekst-body);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.modal-acties {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+}
+
+/* ==========================================================================
+   Leaflet aanpassen aan HUA-stijl
+   ========================================================================== */
+
+.leaflet-container {
+  font-family: var(--font-sans);
+}
+
+.leaflet-control-attribution {
+  background: rgba(0, 24, 56, 0.8);
+  color: var(--tekst-muted);
+  font-size: 0.62rem;
+  padding: 0 5px;
+}
+
+.leaflet-control-attribution a {
+  color: var(--hua-sand-beige);
+}
+
+.leaflet-bar a {
+  background: var(--panel-bg);
+  color: var(--hua-sand-beige);
+  border-bottom-color: rgba(187, 157, 0, 0.4);
+}
+
+.leaflet-bar a:hover {
+  background: var(--card-bg);
+  color: var(--hua-ochre-yellow);
+}
+
+/* ==========================================================================
+   Responsief
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .cms-wrap {
+    grid-template-columns: 1fr;
+    padding-top: 1rem;
+  }
+
+  .cms-sidebar {
+    position: static;
+    max-height: none;
+  }
+
+  .locatie-lijst {
+    max-height: 40vh;
+  }
+
+  .form-rij,
+  .coord-rij,
+  .form-rij-smal {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .brand h1 span {
+    display: none;
+  }
+
+  .hua-slashes {
+    display: none;
+  }
+
+  .cms-header {
+    padding: 0.6rem 0.8rem;
+  }
+
+  .cms-editor {
+    padding: 0.9rem;
+  }
+
+  .editor-kop .btn {
+    width: 100%;
+  }
+}

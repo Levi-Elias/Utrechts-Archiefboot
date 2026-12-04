@@ -1,6 +1,16 @@
 /**
  * kaart.js — Module voor de interactieve Leaflet-kaart en vaarroute langs de Oudegracht
  */
+function escapeHtml(tekst) {
+  return String(tekst).replace(/[&<>"']/g, (teken) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[teken]));
+}
+
 const KaartManager = {
   map: null,
   locaties: [],
@@ -97,7 +107,7 @@ const KaartManager = {
       }).addTo(this.map);
 
       // Subtiele tooltip bij hover / touch
-      marker.bindTooltip(`<strong>${loc.naam}</strong>`, {
+      marker.bindTooltip(`<strong>${escapeHtml(loc.naam)}</strong>`, {
         className: 'hua-tooltip',
         direction: 'top',
         offset: [0, -14]

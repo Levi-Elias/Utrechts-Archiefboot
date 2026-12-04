@@ -139,7 +139,8 @@ const InfoManager = {
 
       // Klikgedrag: open groter in modal
       card.addEventListener('click', () => {
-        this.openModal(item.bestand, item.bijschrift || loc?.naam);
+        const huidigeLocatie = this.locaties[this.huidigeLocatieIndex];
+        this.openModal(item.bestand, item.bijschrift || (huidigeLocatie && huidigeLocatie.naam));
       });
 
       this.elGallery.appendChild(card);

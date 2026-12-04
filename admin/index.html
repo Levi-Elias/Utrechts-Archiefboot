@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMS — Utrechts Archiefboot</title>
+  <link rel="stylesheet" href="cms.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       Header in HUA-huisstijl
+       ========================================== -->
+  <header class="cms-header">
+    <div class="brand">
+      <div class="hua-brand-badge" aria-label="Het Utrechts Archief">
+        <span class="hua-logo-text">Het Utrechts Archief</span>
+        <span class="hua-slashes">//////////////////////////</span>
+      </div>
+      <h1>Utrechts Archiefboot <span>— Beheer</span></h1>
+    </div>
+    <div class="header-acties">
+      <a class="btn btn-ghost btn-klein" href="/" target="_blank" rel="noopener">Bekijk website</a>
+      <button class="btn btn-ghost btn-klein" id="btn-uitloggen" type="button" hidden>Uitloggen</button>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       Laden
+       ========================================== -->
+  <div id="laad-scherm" class="laad-scherm">Bezig met laden…</div>
+
+  <!-- ==========================================
+       Inloggen
+       ========================================== -->
+  <main id="login-scherm" class="login-scherm" hidden>
+    <form id="login-form" class="login-kaart" autocomplete="off">
+      <div class="hua-brand-badge" aria-hidden="true">
+        <span class="hua-logo-text">Het Utrechts Archief</span>
+        <span class="hua-slashes">//////////////////////////</span>
+      </div>
+      <h2>CMS — Inloggen</h2>
+      <p class="login-uitleg">Alleen voor het beheren van de inhoud van de website.</p>
+
+      <label class="veld">
+        <span>Wachtwoord</span>
+        <input id="wachtwoord" name="wachtwoord" type="password" autocomplete="current-password" required autofocus>
+      </label>
+
+      <p id="login-fout" class="login-fout" role="alert" hidden></p>
+
+      <button id="login-knop" class="btn btn-primary btn-breed" type="submit">Inloggen</button>
+      <p class="login-hint">Het wachtwoord staat in <code>cms.config.json</code> op de server.</p>
+    </form>
+  </main>
+
+  <!-- ==========================================
+       Beheer
+       ========================================== -->
+  <main id="cms-scherm" class="cms-wrap" hidden>
+
+    <aside class="cms-sidebar" aria-label="Locaties">
+      <div class="sidebar-kop">
+        <h2>Locaties</h2>
+        <button id="btn-nieuwe-locatie" class="btn btn-primary btn-klein" type="button">+ Nieuwe locatie</button>
+      </div>
+      <ol id="locatie-lijst" class="locatie-lijst"></ol>
+      <p class="sidebar-hint">De volgorde in deze lijst is ook de volgorde van de route op de kaart en in de film.</p>
+    </aside>
+
+    <section class="cms-editor" aria-label="Locatie bewerken">
+      <div id="editor-leeg" class="editor-leeg">
+        Selecteer links een locatie of voeg een nieuwe locatie toe.
+      </div>
+
+      <form id="locatie-form" autocomplete="off" novalidate hidden>
+        <div class="editor-kop">
+          <div>
+            <h2>Locatie bewerken</h2>
+            <p id="opslaan-status" class="editor-status">Alle wijzigingen opgeslagen</p>
+          </div>
+          <button id="btn-opslaan" class="btn btn-primary" type="submit">Wijzigingen opslaan</button>
+        </div>
+
+        <div class="form-rij">
+          <label class="veld">
+            <span>Naam (kort, voor de kaart)</span>
+            <input name="naam" type="text" maxlength="80" required>
+          </label>
+          <label class="veld">
+            <span>Titel (boven de tekst)</span>
+            <input name="titel" type="text" maxlength="120" required>
+          </label>
+        </div>
+        <p class="veld-hint">Tip: begin de titel met het nummer, bijvoorbeeld “3. Kalisbrug”. Dat nummer komt ook op de kaart.</p>
+
+        <label class="veld">
+          <span>Beschrijving</span>
+          <textarea name="beschrijving" rows="4" maxlength="4000"></textarea>
+        </label>
+
+        <div class="form-rij form-rij-smal">
+          <label class="veld veld-klein">
+            <span>Moment in de film (mm:ss)</span>
+            <input name="videoTijd" type="text" inputmode="numeric" placeholder="00:00">
+          </label>
+          <p class="veld-hint">Wanneer deze locatie in de historische film in beeld komt.</p>
+        </div>
+
+        <fieldset class="veld-groep">
+          <legend>Positie op de kaart</legend>
+          <p class="veld-hint">Klik op de kaart om de locatie te verplaatsen, of vul de coördinaten in.</p>
+          <div class="coord-rij">
+            <label class="veld">
+              <span>Breedtegraad</span>
+              <input name="latitude" type="number" step="0.00001" inputmode="decimal">
+            </label>
+            <label class="veld">
+              <span>Lengtegraad</span>
+              <input name="longitude" type="number" step="0.00001" inputmode="decimal">
+            </label>
+          </div>
+          <div id="mini-kaart" class="mini-kaart" aria-label="Kaart om de locatie te kiezen"></div>
+        </fieldset>
+
+        <fieldset class="veld-groep">
+          <legend>Foto's</legend>
+          <div id="foto-lijst" class="foto-lijst"></div>
+
+          <label class="btn btn-ghost upload-knop">
+            <span id="upload-label">Foto's toevoegen</span>
+            <input id="foto-input" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,image/*" multiple hidden>
+          </label>
+          <p class="veld-hint">Je kunt meerdere foto's tegelijk kiezen. Nieuwe foto's worden direct naar de server geüpload; vergeet niet op te slaan.</p>
+        </fieldset>
+      </form>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       Meldingen en bevestiging
+       ========================================== -->
+  <div id="melding" class="melding" role="status" aria-live="polite" hidden></div>
+
+  <div id="bevestig-modal" class="modal-overlay" hidden>
+    <div class="modal-kaart" role="dialog" aria-modal="true" aria-labelledby="bevestig-titel">
+      <h2 id="bevestig-titel">Verwijderen</h2>
+      <p id="bevestig-tekst"></p>
+      <div class="modal-acties">
+        <button class="btn btn-ghost" id="bevestig-nee" type="button">Annuleren</button>
+        <button class="btn btn-gevaar" id="bevestig-ja" type="button">Verwijderen</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../lib/leaflet/leaflet.js"></script>
+  <script src="cms.js"></script>
+</body>
+</html>
