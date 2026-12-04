@@ -279,18 +279,34 @@ body {
   border: 1.5px solid var(--hua-ochre-yellow);
   color: var(--text-main);
   border-radius: 5px;
-  padding: 0.22rem 0.85rem;
+  padding: 0 0.85rem;
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   height: 25px;
+  line-height: 1;
   flex: 1; /* Breed en langgerekt */
   transition: all 0.2s ease;
   user-select: none;
+}
+
+.touch-btn .btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  line-height: 1;
+  position: relative;
+  top: -1px; /* Optische correctie voor unicode pijlen */
+}
+
+.touch-btn .btn-label {
+  display: inline-block;
+  line-height: 1;
 }
 
 .touch-btn:active {
@@ -306,6 +322,11 @@ body {
   font-size: 0.88rem;
   font-weight: 800;
   flex: 1.4;
+}
+
+.touch-btn.primary .btn-icon {
+  font-size: 0.8rem;
+  top: 0px;
 }
 
 .touch-btn.primary:active {
